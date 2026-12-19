@@ -1,4 +1,22 @@
-on: [push]
+name: Draft PDF
+
+on:
+  push:
+    paths:
+      - 'paper.md'
+      - 'paper.bib'
+      - 'figures/**'
+      - '.github/workflows/draft-pdf.yml'
+  pull_request:
+    paths:
+      - 'paper.md'
+      - 'paper.bib'
+      - 'figures/**'
+      - '.github/workflows/draft-pdf.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   paper:
@@ -7,13 +25,16 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
       - name: Build draft PDF
         uses: openjournals/openjournals-draft-action@master
         with:
           journal: joss
-          paper-path: paper/paper.md
-      - name: Upload
+          paper-path: paper.md
+
+      - name: Upload PDF artifact
         uses: actions/upload-artifact@v4
         with:
           name: paper
-          path: paper/paper.pdf
+          path: paper.pdf
+          if-no-files-found: error
