@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+title: "LocalResearcher: a privacy-preserving, browser-native tool for hybrid retrieval, question answering and summarization over scientific PDFs"
+message: "If you use LocalResearcher in your research, please cite it using the metadata from this file."
+type: software
+version: "1.5.0"
+date-released: "2026-12-20"
+license: MIT
+repository-code: "https://github.com/mohammed-rehan-z/LOCALRESEARCHER"
+url: "https://localresearcher.vercel.app/"
+authors:
+  - given-names: Mohammed Rehan
+    family-names: Z
+    orcid: "https://orcid.org/0009-0001-0568-9519"
+    affiliation: "HKBK College of Engineering, Bengaluru, Karnataka, India"
+keywords:
+  - JavaScript
+  - retrieval-augmented generation
+  - scientific document processing
+  - question answering
+  - summarization
+  - privacy
+  - WebAssembly
+  - ONNX
